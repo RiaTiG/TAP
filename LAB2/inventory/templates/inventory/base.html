@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Учёт оборудования{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'inventory/style.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container navigation">
+      <a class="brand" href="{% url 'inventory:list' %}">Учёт оборудования</a>
+      <nav aria-label="Главное меню">
+        <a href="{% url 'inventory:list' %}">Каталог</a>
+        <a href="{% url 'inventory:create' %}">Добавить оборудование</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="container footer">Реестр оборудования</footer>
+</body>
+</html>
