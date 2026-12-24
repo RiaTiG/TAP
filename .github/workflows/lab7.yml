@@ -1,0 +1,43 @@
+name: LAB7
+
+on:
+  push:
+    branches: [main]
+    paths: ['LAB7/**', '.github/workflows/lab7.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab7-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  COMPOSE_PROJECT_NAME: pinsky-lab7
+  LAB7_IMAGE: pinsky-lab7:ci
+
+jobs:
+  build-deploy-check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: LAB7
+    steps:
+      - name: Checkout
+        if: ${{ !env.ACT }}
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Prepare
+        run: bash pipeline.sh prepare
+      - name: Build
+        run: bash pipeline.sh build
+      - name: Deploy
+        run: bash pipeline.sh deploy
+      - name: Check
+        run: bash pipeline.sh check
+      - name: Cleanup hosted environment
+        if: ${{ always() && !env.ACT }}
+        run: bash pipeline.sh cleanup

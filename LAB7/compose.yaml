@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:17.12-trixie
+    env_file: ${LAB7_ENV_FILE:-.private/runtime.env}
+    volumes:
+      - database:/var/lib/postgresql/data
+    networks: [pinsky]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -h 127.0.0.1 -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    mem_limit: 512m
+  web:
+    image: ${LAB7_IMAGE:-pinsky-lab7:ci}
+    build: .
+    env_file: ${LAB7_ENV_FILE:-.private/runtime.env}
+    environment:
+      HTTP_LOG_DIR: /app/logs
+      HTTP_LOG_FILE: /app/logs/access.log
+    ports:
+      - '${LAB7_BIND_ADDRESS:-127.0.0.1}:${LAB7_HTTP_PORT:-8010}:8007'
+    volumes:
+      - logs:/app/logs
+    networks: [pinsky]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8007/", timeout=3)']
+      interval: 5s
+      timeout: 5s
+      retries: 24
+    mem_limit: 256m
+volumes:
+  database:
+  logs:
+networks:
+  pinsky:

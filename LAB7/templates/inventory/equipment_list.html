@@ -1,0 +1,26 @@
+{% extends 'inventory/base.html' %}
+{% block title %}Каталог оборудования{% endblock %}
+{% block content %}
+<div class="page-heading">
+  <div><h1>Каталог оборудования</h1><p class="muted">Инвентарные номера, размещение и текущее состояние техники.</p></div>
+  <a class="button" href="{% url 'inventory:create' %}">Добавить оборудование</a>
+</div>
+<form class="filters" method="get">
+  {% for field in filters %}
+  <div class="filter-field{% if field.name == 'q' %} search-field{% endif %}{% if field.errors %} field-error{% endif %}">
+    {{ field.label_tag }}{{ field }}{{ field.errors }}
+  </div>
+  {% endfor %}
+  <button type="submit">Найти</button>
+  <a class="reset" href="{% url 'inventory:list' %}">Сбросить</a>
+</form>
+<p class="result-count">Найдено записей: {{ items|length }}</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th scope="col">Инв. номер</th><th scope="col">Наименование</th><th scope="col">Размещение</th><th scope="col">Ответственный</th><th scope="col">Состояние</th></tr></thead>
+  <tbody>{% for item in items %}<tr>
+    <td class="inventory-number">{{ item.inventory_number }}</td><td>{{ item.name }}</td><td>{{ item.location }}</td><td>{{ item.responsible }}</td><td><span class="status status-{{ item.status }}">{{ item.get_status_display }}</span></td>
+  </tr>{% empty %}<tr><td class="empty" colspan="5">Оборудование не найдено.</td></tr>{% endfor %}</tbody>
+</table>
+</div>
+{% endblock %}
