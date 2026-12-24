@@ -1,0 +1,6 @@
+services:
+  web:
+    image: riatig/tap-equipment:lab4
+    container_name: pinsky_lab4
+    network_mode: host
+    env_file: .env

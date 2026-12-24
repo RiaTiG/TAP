@@ -1,0 +1,13 @@
+**
+!LAB2/
+LAB2/**
+!LAB2/manage.py
+!LAB2/requirements.txt
+!LAB2/equipment_register/
+!LAB2/equipment_register/**
+!LAB2/inventory/
+!LAB2/inventory/**
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*

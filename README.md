@@ -21,3 +21,12 @@
 Установка Docker в Debian.
 
 - [Отчёт](LAB3/Отчет_ЛР3_Пинский.docx)
+
+## Лабораторная работа 4
+
+Запуск ИС «Учёт оборудования» в Docker-контейнере.
+
+- [Dockerfile](LAB4/Dockerfile)
+- [Docker Compose](LAB4/docker-compose.yaml)
+- [Образ Docker Hub](https://hub.docker.com/r/riatig/tap-equipment/tags)
+- [Отчёт](LAB4/Отчет_ЛР4_Пинский.docx)
