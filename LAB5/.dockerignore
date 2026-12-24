@@ -1,0 +1,8 @@
+**
+!lab5_settings.py
+!lab5_logging.py
+!templates/
+!templates/**
+**/__pycache__/
+**/*.py[cod]
+**/.env*

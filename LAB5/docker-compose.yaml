@@ -1,0 +1,34 @@
+services:
+  web:
+    image: riatig/tap-equipment:lab5
+    container_name: pinsky_lab5
+    env_file: .env
+    environment:
+      HTTP_LOG_DIR: /app/logs
+      HTTP_LOG_FILE: /app/logs/access.log
+      POSTGRES_HOST: 10.20.11.1
+    ports:
+      - "8008:8007"
+    volumes:
+      - type: bind
+        source: ./logs
+        target: /app/logs
+      - type: volume
+        source: templates
+        target: /app/templates
+        read_only: true
+    networks:
+      - Pinsky
+
+volumes:
+  templates:
+    name: pinsky_lab5_templates
+
+networks:
+  Pinsky:
+    name: Pinsky
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.20.11.0/24
+          gateway: 10.20.11.1

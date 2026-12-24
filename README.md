@@ -30,3 +30,11 @@
 - [Docker Compose](LAB4/docker-compose.yaml)
 - [Образ Docker Hub](https://hub.docker.com/r/riatig/tap-equipment/tags)
 - [Отчёт](LAB4/Отчет_ЛР4_Пинский.docx)
+
+## Лабораторная работа 5
+
+Логирование HTTP-запросов, тома, сеть и переменные окружения Docker.
+
+- [Docker Compose](LAB5/docker-compose.yaml)
+- [Образ Docker Hub](https://hub.docker.com/r/riatig/tap-equipment/tags)
+- [Отчёт](LAB5/Отчет_ЛР5_Пинский.docx)
