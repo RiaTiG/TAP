@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pinsky-db
+  namespace: pinsky-lab6
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: pinsky-db
+  template:
+    metadata:
+      labels:
+        app: pinsky-db
+    spec:
+      containers:
+        - name: pinsky-db
+          image: postgres:17.12-trixie
+          args:
+            - postgres
+            - -c
+            - shared_buffers=64MB
+            - -c
+            - max_connections=30
+          env:
+            - name: POSTGRES_USER
+              value: equipment_user
+            - name: POSTGRES_DB
+              value: equipment
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: pinsky-private
+                  key: POSTGRES_PASSWORD
+            - name: PGDATA
+              value: /var/lib/postgresql/data/pgdata
+          ports:
+            - name: postgresql
+              containerPort: 5432
+          volumeMounts:
+            - name: pinsky-db-data
+              mountPath: /var/lib/postgresql/data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: "1"
+              memory: 512Mi
+          startupProbe:
+            exec:
+              command:
+                - pg_isready
+                - -h
+                - 127.0.0.1
+                - -U
+                - equipment_user
+                - -d
+                - equipment
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            exec:
+              command:
+                - pg_isready
+                - -h
+                - 127.0.0.1
+                - -U
+                - equipment_user
+                - -d
+                - equipment
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 3
+      volumes:
+        - name: pinsky-db-data
+          persistentVolumeClaim:
+            claimName: pinsky-db-pvc

@@ -38,3 +38,10 @@
 - [Docker Compose](LAB5/docker-compose.yaml)
 - [Образ Docker Hub](https://hub.docker.com/r/riatig/tap-equipment/tags)
 - [Отчёт](LAB5/Отчет_ЛР5_Пинский.docx)
+
+## Лабораторная работа 6
+
+Развёртывание ИС «Учёт оборудования» в k3s, постоянное хранение данных и работа с k9s.
+
+- [Файлы развёртывания](LAB6/)
+- [Отчёт](LAB6/Отчет_ЛР6_Пинский.docx)

@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: pinsky-db
+  namespace: pinsky-lab6
+spec:
+  type: ClusterIP
+  selector:
+    app: pinsky-db
+  ports:
+    - name: postgresql
+      port: 5432
+      targetPort: 5432
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: pinsky-web
+  namespace: pinsky-lab6
+spec:
+  type: NodePort
+  externalTrafficPolicy: Local
+  selector:
+    app: pinsky-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8007
+      nodePort: 30006
